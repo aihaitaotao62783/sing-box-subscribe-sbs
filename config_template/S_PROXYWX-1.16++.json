@@ -691,16 +691,20 @@
         "action": "route",
         "outbound": "Dingtalk"
       },
-
-      {
-        "rule_set": [
-          "geoip-cn",
-          "geosite-cn"
-        ],
+     {
+        "rule_set": "geosite-cn",
         "action": "route",
         "outbound": "China"
-      },
-
+     },
+    {
+       "action": "resolve",
+       "route_only": true
+     },
+    {
+       "rule_set": "geoip-cn",
+       "action": "route",
+       "outbound": "China"
+    },
       {
         "rule_set": "geosite-geolocation-!cn",
         "action": "route",
